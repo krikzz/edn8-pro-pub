@@ -226,6 +226,7 @@ module everdrive(
 	wire [7:0]pi_di_bio;	
 	
 	base_io io_inst(
+		.fifo_enable(we_ok),
 	
 		.clk(mai.clk),
 		.pi(pi),

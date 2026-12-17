@@ -3,6 +3,7 @@
 module base_io(
 
 	input clk,
+	input fifo_enable,
 	input PiBus pi,
 	input CpuBus cpu,
 	input sys_rst,
@@ -98,8 +99,8 @@ module base_io(
 	wire fifo_we_pi = pi.map.ce_fifo & pi.we & pi.act;
 	
 	wire fifo_rxf_cp;
-	wire fifo_oe_cp = fifo_data_ce & cpu.rw == 1 & cpu.m2;
-	wire fifo_we_cp = fifo_data_ce & cpu.rw == 0 & cpu.m2;
+	wire fifo_oe_cp = fifo_data_ce & cpu.rw == 1 & fifo_enable;
+	wire fifo_we_cp = fifo_data_ce & cpu.rw == 0 & fifo_enable;
 	
 	//arm to mos
 	wire [7:0]fifo_do_a;
